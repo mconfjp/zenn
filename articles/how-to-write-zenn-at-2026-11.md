@@ -23,15 +23,9 @@ https://gihyo.jp/magazine/SD/archive/2026/202612
 
 雑誌連載に関連してこんな記事を書いてました。生成AI云々よりも雑誌連載の仕方の方が気になるって人は以下を読んでください。
 
-- 雑誌連載がどんな経緯で進んだか
-
 https://zenn.dev/mconfjp/articles/i-dreamed-of-being-a-writer
 
-- 連載の楽しかったこと大変だったこと
-
 https://zenn.dev/mconfjp/articles/love-and-joy-on-sd
-
-- 連載の補足記事
 
 https://zenn.dev/mconfjp/articles/active-record-is-amazing
 :::
