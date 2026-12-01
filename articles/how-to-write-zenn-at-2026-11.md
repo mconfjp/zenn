@@ -152,7 +152,7 @@ https://zenn.dev/mconfjp/articles/active-record-is-amazing
 
 | 作業  | 星     | 概要                    |
 | --- | ----- | --------------------- |
-| 企画  | -     | 使う場面なかった              |
+| 企画  | -     | 使う場面がなかった             |
 | 調査  | ★★★☆☆ | かなり良かったが、人間の作業が多く残ってる |
 | 構成  | ★★☆☆☆ | 壁打ち、追加調査には使える         |
 | 執筆  | ★★★★☆ | 使い方に工夫が必要だが、かなり便利     |
@@ -266,4 +266,7 @@ https://zenn.dev/levtech/articles/mach-auch-zettelkasten
 - AIが書く文章の読みにくさ 書き手なき時代の文章論
 	- https://techbookfest.org/product/inB6XNVwTuHRm3Mf6J0fgi
 	- 技術書典で買った本。これはまじでよかったです。AIがよくだす表現を取り上げて、なぜ読みにくいのかを解説してくれています。あと構成が美しくて信頼できる
+- 【AIと本を入稿してみた】AIとの執筆プロセスを全部解説します【Grok bot大活躍】
+	- https://youtu.be/fBk2CUdAUQA?si=KHq0UW2pqouYAfC5
+	- これもだいぶよかった動画。こちらの方がAIの活用度はかなり強いです。執筆プロセス自体が結構違って面白かったです
 
