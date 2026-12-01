@@ -8,6 +8,7 @@ topics:
   - テックブログ
 published: true
 published_at: 2026-12-10 11:45
+publication_name: "levtech"
 ---
 :::message
 この記事はLevetech アドカレ１０日目の記事です。
