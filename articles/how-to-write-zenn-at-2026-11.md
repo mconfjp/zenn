@@ -11,7 +11,7 @@ published_at: 2026-12-10 11:45
 publication_name: "levtech"
 ---
 :::message
-この記事はLevetech アドカレ１０日目の記事です。
+この記事はレバテック開発部Advent Calender 2026 10日目の記事です。
 :::
 ## これはなに
 こんにちは、LT開発部のもりたです。SoftwareDesign誌での連載をやっております。
