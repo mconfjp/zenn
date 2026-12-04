@@ -7,14 +7,14 @@ topics:
   - 生成AI
   - テックブログ
 published: true
-published_at: 2026-12-10 11:45
-publication_name: "levtech"
+published_at: 2026-12-10 12:00
+publication_name: levtech
 ---
 :::message
-この記事はレバテック開発部Advent Calender 2026 10日目の記事です。
+この記事はレバテック開発部Advent Calendar 2026 10日目の記事です。
 :::
 ## これはなに
-こんにちは、LT開発部のもりたです。SoftwareDesign誌での連載をやっております。
+こんにちは、LT開発部のもりたです。Software Design誌での連載をやっております。
 https://gihyo.jp/magazine/SD/archive/2026/202612
 
 といいつつ連載はもう終盤。今年はこの雑誌連載を含め一年ず〜っと何かしらの文章^[2月から技術書典向けの原稿をやり、それ以降は雑誌連載の原稿を書いてました。毎月40時間くらいは書いてた]を書いていました。執筆にはもちろん生成AIを使っていたわけですが、今回はそのまとめとして、**生成AIを使ってまともな記事を書くためにどんなふうに使ったか？**　というのを整理したいと思います。
