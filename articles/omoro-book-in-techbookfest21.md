@@ -74,7 +74,7 @@ https://x.com/mconfjp/status/2124827986801353145?a=kZZNcD2kk5u0RB_upHc&s=20
 
 つまりこういった表現に出会したとき、読者の中では「静かに」がなにを表しているのかを推察し読みかえる作業が発生しており、そのコストが全てのセンテンスで発生すると読み手が疲れてしまう、というようなことを解説しています。
 
-このような解説が、単語レベルの観点からもう少し大きな構成や、演出などにわたっており、かなり密度が高い一冊でした
+このような解説が、単語レベルの観点からもう少し大きな構成や、演出などにわたっており、かなり密度が高い一冊でした。
 ## 構成が美しい！！
 加えてもりたが感動したのは目次です。
 
@@ -95,3 +95,22 @@ https://techbookfest.org/product/inB6XNVwTuHRm3Mf6J0fgi?productVariantID=vcsF0Uw
 
 もちろん他にも良い本はたくさんあったので、みなさんぜひオンラインマーケットでお気に入りの一冊を探してみてください。
 https://techbookfest.org/event/tbf21/market
+
+#### その他おすすめ本
+https://techbookfest.org/product/iJDSY5MRmZ3U7qbWK9XMhe?productVariantID=42BWkBj4PbSciMvVZty2JF
+ワンイシューで走り切った本。こういうのだよなあ技術書典って、と思った本。
+
+https://techbookfest.org/product/7fawqs5CwNEVPy3ACpWcXW?productVariantID=7PEErj6UGFUE1A6LFgUjr0
+筋肉の本。出展者があまりに説得力あった。
+
+https://techbookfest.org/product/hvBBV1TEuhDXCxAASY2iQM?productVariantID=g9M0xCfEZjQkpMNT1WR16V
+育児エッセイ。子持ちなので泣いちゃった。
+
+https://techbookfest.org/product/mnYr26gy5EjgHkeiAHXgcw
+これもすごく良かった。俺もYoutuberになります。
+
+https://techbookfest.org/product/pqX7bRLG2aKh6q6u6LQ7AZ
+エッセイ。エッセイ好きです。技術書典でもエッセイジャンル増えて欲しい。
+
+https://techbookfest.org/product/rV3b0u9eWkMxL7hVymqC0t
+これも良かった。障害対応をテーマに自分の足でいろんな調査をしているのが良かった。
