@@ -5,7 +5,7 @@ type: idea
 topics:
   - 生成AI
   - 技術書典
-published: false
+published: true
 ---
 ## これはなに
 11/23(月祝)に開催された技術書典21に参加しました。
