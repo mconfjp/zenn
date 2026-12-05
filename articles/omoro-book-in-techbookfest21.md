@@ -96,7 +96,7 @@ https://techbookfest.org/product/inB6XNVwTuHRm3Mf6J0fgi?productVariantID=vcsF0Uw
 もちろん他にも良い本はたくさんあったので、みなさんぜひオンラインマーケットでお気に入りの一冊を探してみてください。
 https://techbookfest.org/event/tbf21/market
 
-#### その他おすすめ本
+## その他おすすめ本
 https://techbookfest.org/product/iJDSY5MRmZ3U7qbWK9XMhe?productVariantID=42BWkBj4PbSciMvVZty2JF
 ワンイシューで走り切った本。こういうのだよなあ技術書典って、と思った本。
 
