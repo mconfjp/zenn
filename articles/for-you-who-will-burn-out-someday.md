@@ -14,7 +14,7 @@ publication_name: "levtech"
 こんにちは。レバテック開発部のもりたです。
 『エンジニアのための自己管理入門』を読んでめっちゃよかったので、感想を書きます。Amazonの購入リンクはこちら。
 
-![282](https://static.zenn.studio/user-upload/b08b4b06dd5c-20261216.png =150x)
+![282](https://static.zenn.studio/user-upload/b08b4b06dd5c-20261216.png =250x)
 https://amzn.asia/d/0b0QG9m4
 
 ## いつか燃え尽きてしまうあなたのための一冊
