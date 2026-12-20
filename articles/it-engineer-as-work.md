@@ -5,9 +5,8 @@ type: idea
 topics:
   - キャリア
   - 書評
-published: false
-published_at:
-publication_name:
+published: true
+published_at: 2026-12-22 11:45
 ---
 ## これはなに
 もりたです。先日、懇意にしている編集さんから、新刊『職業としてのITエンジニア』をご恵贈いただきました。
