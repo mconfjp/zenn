@@ -1,8 +1,12 @@
 ---
-title: "貧者のDBパフォーマンスチューニング"
-emoji: "🔍"
-type: "tech"
-topics: ["tidb", "database", "index", "performance", "mysql"]
+title: 貧者のDBパフォーマンスチューニング
+emoji: 🔍
+type: tech
+topics:
+  - tidb
+  - index
+  - パフォーマンスチューニング
+  - データベース
 published: false
 publication_name: levtech
 ---
