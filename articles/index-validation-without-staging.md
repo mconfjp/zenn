@@ -59,52 +59,26 @@ DBのパフォーマンスチューニングって楽しいですよね。原因
 
 :::details そろえるパターンの先行事例
 ### そろえるパターンの先行事例
-多かったのは次の2つです。
+ここら辺はまあお手元のAIに聞いてみても同じような事例はたくさん見つかります。
 
-- 本番のスナップショットをマスクしてクローンする
-- 実行計画で確かめてからリリースし、本番の数値を見て、悪化したらすぐ戻す
+#### 静的環境：本番と同等のデータをどう用意するか
 
-#### Q1：本番と同等のデータをどう用意するか
+本番のスナップショットからクローンを作る会社が多いです。ただし、維持の手間は大きめです。
 
-本番のスナップショットからクローンを作る会社が多いです。
+- クックパッドは、本番スナップショットを日次でリストアし、残すテーブル以外を空にして個人情報の列を書き換えています。大きいテーブルの書き換えが一晩で終わらず、要件ごと見直したそうです^[https://techlife.cookpad.com/entry/2024/10/01/105503 ]。
+- コミューンは、検証の直前に本番スナップショットからクローンを作っています^[https://note.com/communeinc/n/nbf505119993c ]。
+- GitHubは、最新のバックアップを1日に何回か自動でリストアする専用ホストを持っていて、本番サイズのテーブルでインデックス変更を試せます^[https://github.blog/engineering/infrastructure/mysql-testing-automation-at-github/ ]。
+- GitLabのDatabase Lab（PostgreSQL）は、スナップショットからシンクローンを即座に作り、`CREATE INDEX` してはリセットできます^[https://docs.gitlab.com/development/database/database_lab/ ]。
 
-ただし、維持の手間はかなり大きいようでした。
+注意点としては、コピー環境を作った場合はコピー環境で統計情報を最新化する必要があるということです。統計情報が実態を表していないせいで本番と速度に差が出てしまう事例もあるようです^[https://madewithlove.com/blog/analyse-your-tables-for-better-performance/ ]。
 
-- クックパッドは、本番スナップショットを日次でリストアし、残すテーブル以外を空にして個人情報の列を書き換えています。大きいテーブルの書き換えが一晩で終わらず、要件ごと見直したそうです[1]。
-- コミューンは、検証の直前に本番スナップショットからクローンを作っています[2]。
-- GitHubは、最新のバックアップを1日に何回か自動でリストアする専用ホストを持っていて、本番サイズのテーブルでインデックス変更を試せます[3]。
-- GitLabのDatabase Lab（PostgreSQL）は、スナップショットからシンクローンを即座に作り、`CREATE INDEX` してはリセットできます[4]。
+#### 動的環境：本番並みのアクセスをどう再現するか
 
-コピーしただけでは足りない点も見つかりました。
+通信を記録し再生する、または複製して流すような事例があるようでした。ただ、どれもMySQLのバージョンアップや移行のときのもので、インデックス1本のためにやっている事例はなさそうでした。
 
-統計情報が古いままだと、データが同じでも本番とは違う実行計画になります。
-
-データを入れたら `ANALYZE TABLE` で統計を取り直さないと、コピー環境では速いのに本番だけ遅い、ということが起きます[5]。
-
----
-
-1. [https://techlife.cookpad.com/entry/2024/10/01/105503↩︎](https://techlife.cookpad.com/entry/2024/10/01/105503↩︎)
-2. [https://note.com/communeinc/n/nbf505119993c↩︎](https://note.com/communeinc/n/nbf505119993c↩︎)
-3. [https://github.blog/engineering/infrastructure/mysql-testing-automation-at-github/↩︎](https://github.blog/engineering/infrastructure/mysql-testing-automation-at-github/↩︎)
-4. [https://docs.gitlab.com/development/database/database_lab/↩︎](https://docs.gitlab.com/development/database/database_lab/↩︎)
-5. [https://madewithlove.com/blog/analyse-your-tables-for-better-performance/↩︎](https://madewithlove.com/blog/analyse-your-tables-for-better-performance/↩︎)
-
-#### Q3：本番並みのアクセスをどう再現するか
-
-通信の記録と再生、あるいは複製の事例はいくつも見つかりました。
-
-ただ、どれもMySQLのバージョンアップや移行のときのもので、インデックス1本のためにやっている事例は見つかりませんでした。
-
-- コミューンは、MySQL 8.0への移行で本番のSELECTを1時間分記録し、アプリと同じNode.jsとPrismaでクローンに再生しました。書き込みは、毎回クローンを作り直すコストが合わずに諦めていますcommune。
-- ShipHeroは、アップグレードの際にProxySQLで本番のクエリを新クラスタへ複製し、結果は捨てています。書き込みの順序が保証されないので、読み取り性能の検証専用です[1]。
-- Heapは、本番の読み書きを影の環境2台（変更なしと変更あり）へ常に流し続け、クエリごとに実行計画と行数を突き合わせています。それ以前にやっていた単体のベンチマークは本番と対応しなかった、と書いています[2]。
-- 『達人が教えるWebパフォーマンスチューニング』（いわゆるISUCON本）の4章では、アクセスログを解析してk6のシナリオを作るやり方を扱っています。本番の通信そのものではありませんが、呼び出しの比率や流れを本番に寄せられます。
-
----
-
-1. [https://engineering.shiphero.com/posts/upgrading-mysql-the-shiphero-approach/↩︎](https://engineering.shiphero.com/posts/upgrading-mysql-the-shiphero-approach/↩︎)
-2. [https://heap.io/blog/testing-database-changes-right-way↩︎](https://heap.io/blog/testing-database-changes-right-way↩︎)
-
+- ShipHero社：アップグレードの際にProxySQLで本番のクエリを新クラスタへ複製した例。書き込みの順序が保証されないので、読み取り性能の検証専用^[https://engineering.shiphero.com/posts/upgrading-mysql-the-shiphero-approach/ ]。
+- Heap社：本番の読み書きをシャドーの環境2台（変更なしと変更あり）へ常に流し続け、クエリごとに実行計画と行数を突合するケース。それ以前にやっていた単体のベンチマークは本番と対応しなかった、と書いています^[https://heap.io/blog/testing-database-changes-right-way]。
+- 『達人が教えるWebパフォーマンスチューニング』の4章では、アクセスログを解析してk6のシナリオを作るやり方を扱っています。本番の通信そのものではありませんが、呼び出しの比率や流れを本番に寄せられます。
 :::
 
 ## 解決法：ルールベースで判断する
