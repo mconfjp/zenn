@@ -1,5 +1,5 @@
 ---
-title: 貧者のDBパフォーマンスチューニング
+title: 本番同等の検証環境がなくてもデータベースチューニングしたい！！
 emoji: 🔍
 type: tech
 topics:
